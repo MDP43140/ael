@@ -10,7 +10,7 @@ android {
 	buildToolsVersion = "36.0.0"
 	namespace = "io.mdp43140.ael"
 	defaultConfig {
-		minSdk = 21
+		minSdk = 24
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		vectorDrawables {
 			useSupportLibrary = false
@@ -31,8 +31,8 @@ android {
 		}
 	}
 	compileOptions {
-		sourceCompatibility = JavaVersion.VERSION_25
-		targetCompatibility = JavaVersion.VERSION_25
+		sourceCompatibility = JavaVersion.VERSION_27
+		targetCompatibility = JavaVersion.VERSION_27
 	}
 	buildFeatures {
 		buildConfig = false

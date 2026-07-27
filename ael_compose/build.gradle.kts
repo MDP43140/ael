@@ -7,7 +7,7 @@ plugins {
 	alias(libs.plugins.kotlin.compose)
 }
 kotlin {
-	jvmToolchain(25)
+	jvmToolchain(27)
 }
 android {
 	compileSdk = 36

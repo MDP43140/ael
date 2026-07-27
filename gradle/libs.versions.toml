@@ -1,13 +1,13 @@
 [versions]
-agp = "9.2.1"
-androidxActivity = "1.13.0"
-androidxAppcompat = "1.7.1"
+agp = "9.5.3"
+androidxActivity = "1.13.1"
+androidxAppcompat = "1.8.0"
 androidxComposeMaterial = "1.4.0"
-androidxComposeUi = "1.11.2"
+androidxComposeUi = "1.11.4"
 androidxCore = "1.18.0"
 androidxLifecycle = "2.10.0"
 androidxNav = "2.9.8"
-kotlin = "2.3.21"
+kotlin = "2.5.0"
 material = "1.14.0"
 
 [libraries]

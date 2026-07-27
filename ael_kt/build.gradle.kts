@@ -6,14 +6,14 @@ plugins {
 	alias(libs.plugins.android.library)
 }
 kotlin {
-	jvmToolchain(25)
+	jvmToolchain(27)
 }
 android {
 	compileSdk = 36
 	buildToolsVersion = "36.0.0"
 	namespace = "io.mdp43140.ael"
 	defaultConfig {
-		minSdk = 21
+		minSdk = 24
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		vectorDrawables {
 			useSupportLibrary = false
