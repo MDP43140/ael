@@ -57,7 +57,12 @@ fun BaseScreen(
 			text = stringResource(R.string.errLog_msg),
 			textAlign = TextAlign.Center
 		)
-		Text(color = colorScheme.onBackground,modifier = Modifier.padding(bottom = 8.dp),text = stringResource(R.string.details))
+		Text(
+			color = colorScheme.onBackground,
+			modifier = Modifier
+				.padding(bottom = 8.dp),
+			text = stringResource(R.string.details)
+		)
 		// message detail
 		Column(
 			modifier = Modifier

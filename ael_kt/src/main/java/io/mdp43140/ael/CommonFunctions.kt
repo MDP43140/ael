@@ -31,7 +31,7 @@ object CommonFunctions {
 			(ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(channel)
 		}
 	}
-	fun getNotificationBuilder(ctx: Context, channelName: String): NotificationCompat.Builder{
+	fun getNotificationBuilder(ctx: Context, channelName: String): NotificationCompat.Builder {
 		return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O){
 			NotificationCompat.Builder(ctx,channelName)
 		} else {
