@@ -24,6 +24,24 @@ android {
 			useSupportLibrary = false
 		}
 	}
+	flavorDimensions += "version"
+	productFlavors {
+		create("lite"){
+			dimension = "version"
+			applicationIdSuffix = ".lite"
+			versionNameSuffix = "-lite"
+		}
+		create("kt"){
+			dimension = "version"
+			applicationIdSuffix = ".kt"
+			versionNameSuffix = "-kt"
+		}
+		create("compose"){
+			dimension = "version"
+			applicationIdSuffix = ".compose"
+			versionNameSuffix = "-compose"
+		}
+	}
 	signingConfigs {
 		create("main"){
 			val ksPropsFile = rootProject.file(".signing/keystore.properties")
@@ -109,5 +127,7 @@ android {
 }
 dependencies {
 	// Error logger
-	implementation(project(":ael_kt"))
+	"liteImplementation"(project(":ael_lite"))
+	"ktImplementation"(project(":ael_kt"))
+	"composeImplementation"(project(":ael_compose"))
 }
