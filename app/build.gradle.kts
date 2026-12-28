@@ -78,17 +78,11 @@ android {
 			proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
 			signingConfig = signingConfigs.getByName("main")
 			vcsInfo.include = false
-		//postprocessing {
-		//	isRemoveUnusedCode = true
-		//	isRemoveUnusedResources = true
-		//	isObfuscate = false
-		//	isOptimizeCode = true
-		//}
 		}
 	}
 	compileOptions {
-		sourceCompatibility = JavaVersion.VERSION_27
-		targetCompatibility = JavaVersion.VERSION_27
+		sourceCompatibility = JavaVersion.VERSION_25
+		targetCompatibility = JavaVersion.VERSION_25
 	}
 	buildFeatures {
 		buildConfig = false
