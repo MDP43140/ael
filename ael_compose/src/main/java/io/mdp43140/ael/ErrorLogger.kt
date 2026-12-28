@@ -22,6 +22,7 @@ class ErrorLogger(private val ctx: Context): Thread.UncaughtExceptionHandler {
 	@JvmField var isActivity = true
 	@JvmField var isNotification = false // TODO: not working (msg not supplied into ErrorActivity) :(
 	@JvmField var isToast = true
+	@JvmField var errorCount = 0 // currently used for notification ID
 	init {
 		Thread.setDefaultUncaughtExceptionHandler(this)
 		instance = this
@@ -40,12 +41,18 @@ class ErrorLogger(private val ctx: Context): Thread.UncaughtExceptionHandler {
 			isLog = true
 			isActivity = true
 		}
-		if (false && isToast){ // TODO: not working :(
-			val message = if (isActivity || isNotification)
-				"The app is crashed"
-			else
-				"The app is crashed, error log is written, use logcat to see it\n" + msg
-			Toast.makeText(ctx.getApplicationContext(),message,Toast.LENGTH_SHORT).show()
+		if (isToast){
+			try {
+				val message = if (isActivity || isNotification)
+					"The app is crashed"
+				else
+					"The app is crashed, error log is written, use logcat to see it\n" + msg
+				Toast.makeText(ctx.getApplicationContext(),message,Toast.LENGTH_SHORT).show()
+			} catch (e: Exception){
+				isToast = false
+				handleError(msg + "\n\nUnable to notify toast:\n" + e.stackTraceToString())
+				return
+			}
 		}
 		if (isActivity || isNotification) {
 			val intent = Intent(ctx,ErrorActivity::class.java).apply {
@@ -63,16 +70,17 @@ class ErrorLogger(private val ctx: Context): Thread.UncaughtExceptionHandler {
 					)
 					CommonFunctions.sendNotification(
 						ctx,
-						Constants.NOTIFICATION_ID_ERROR,
+						Constants.NOTIFICATION_ID_ERROR + errorCount,
 						CommonFunctions.getNotificationBuilder(ctx,Constants.NOTIFICATION_CHANNEL_ERROR)
 							.setContentTitle(ctx.getString(R.string.errLog_msg))
 							.setContentText(msg)
 							.setSmallIcon(R.drawable.ic_bug)
-							.setContentIntent(PendingIntent.getActivity(ctx,0,intent,PendingIntent.FLAG_MUTABLE))
+							.setContentIntent(PendingIntent.getActivity(ctx,errorCount,intent,PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
 							.setAutoCancel(true)
 							.setPriority(NotificationCompat.PRIORITY_HIGH)
 							.build()
 					)
+					errorCount++
 				} catch (e: Exception){
 					isNotification = false
 					isActivity = true

@@ -25,6 +25,7 @@ public class ErrorLogger implements Thread.UncaughtExceptionHandler {
 	public boolean isActivity = true;
 	public boolean isNotification = true;
 	public boolean isToast = true;
+	public int errorCount = 0;
 	public ErrorLogger(Context ctx) {
 		this.ctx = ctx;
 		Thread.setDefaultUncaughtExceptionHandler(this);
@@ -44,9 +45,17 @@ public class ErrorLogger implements Thread.UncaughtExceptionHandler {
 			isLog = true;
 			isActivity = true;
 		}
-		if (false && isToast) { // TODO: not working :(
-			String message = isActivity || isNotification ?
-			Toast.makeText(ctx.getApplicationContext(), message, Toast.LENGTH_SHORT).show();
+		if (isToast) {
+			try {
+				String message = isActivity || isNotification ?
+					"The app is crashed" :
+					"The app is crashed, error log is written, use logcat to see it\n" + msg;
+				Toast.makeText(ctx.getApplicationContext(), message, Toast.LENGTH_SHORT).show();
+			} catch (Exception e){
+				isToast = false;
+				handleError(msg + "\n\nUnable to notify toast:\n" + CommonFunctions.stackTraceToString(e));
+				return;
+			}
 		}
 		if (isActivity || isNotification) {
 			Intent intent = new Intent(ctx, ErrorActivity.class);
@@ -63,7 +72,7 @@ public class ErrorLogger implements Thread.UncaughtExceptionHandler {
 					);
 					CommonFunctions.sendNotification(
 							ctx,
-							Constants.NOTIFICATION_ID_ERROR,
+							Constants.NOTIFICATION_ID_ERROR + errorCount,
 							CommonFunctions.getNotificationBuilder(ctx, Constants.NOTIFICATION_CHANNEL_ERROR)
 								.setContentTitle(ctx.getString(R.string.errLog_msg))
 								.setContentText(msg)
@@ -73,6 +82,7 @@ public class ErrorLogger implements Thread.UncaughtExceptionHandler {
 								.setPriority(Notification.PRIORITY_HIGH)
 								.build()
 					);
+					errorCount++;
 				} catch (Exception e) {
 					isNotification = false;
 					isActivity = true;
