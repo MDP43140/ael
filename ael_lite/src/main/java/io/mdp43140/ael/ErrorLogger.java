@@ -46,8 +46,6 @@ public class ErrorLogger implements Thread.UncaughtExceptionHandler {
 		}
 		if (false && isToast) { // TODO: not working :(
 			String message = isActivity || isNotification ?
-					"The app is crashed" :
-					"The app is crashed, error log is written, use logcat to see it\n" + msg;
 			Toast.makeText(ctx.getApplicationContext(), message, Toast.LENGTH_SHORT).show();
 		}
 		if (isActivity || isNotification) {
@@ -67,13 +65,13 @@ public class ErrorLogger implements Thread.UncaughtExceptionHandler {
 							ctx,
 							Constants.NOTIFICATION_ID_ERROR,
 							CommonFunctions.getNotificationBuilder(ctx, Constants.NOTIFICATION_CHANNEL_ERROR)
-									.setContentTitle(ctx.getString(R.string.errLog_msg))
-									.setContentText(msg)
-									.setSmallIcon(R.drawable.ic_bug)
-									.setContentIntent(PendingIntent.getActivity(ctx, 0, intent, PendingIntent.FLAG_MUTABLE))
-									.setAutoCancel(true)
-									.setPriority(Notification.PRIORITY_HIGH)
-									.build()
+								.setContentTitle(ctx.getString(R.string.errLog_msg))
+								.setContentText(msg)
+								.setSmallIcon(R.drawable.ic_bug)
+								.setContentIntent(PendingIntent.getActivity(ctx, errorCount, intent, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT))
+								.setAutoCancel(true)
+								.setPriority(Notification.PRIORITY_HIGH)
+								.build()
 					);
 				} catch (Exception e) {
 					isNotification = false;

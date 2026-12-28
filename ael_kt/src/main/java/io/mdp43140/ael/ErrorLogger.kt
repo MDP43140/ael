@@ -14,7 +14,6 @@ import android.os.Environment
 import android.util.Log
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
-// TODO: check if POST_NOTIFICATION is granted, and if not fallback to ErrorActivity
 class ErrorLogger(private val ctx: Context): Thread.UncaughtExceptionHandler {
 	private val listeners = mutableListOf<OnErrorListener>()
 	// JvmField exposes the variable as public field in the Java bytecode
