@@ -32,10 +32,10 @@ class ErrorActivity: AppCompatActivity(){
 					WindowInsets.Type.displayCutout()
 				)
 				v.setPadding(
-					insets.left,
-					insets.top,
-					insets.right,
-					insets.bottom
+					insets.left + v.paddingLeft,
+					insets.top + v.paddingTop,
+					insets.right + v.paddingRight,
+					insets.bottom + v.paddingBottom
 				)
 				WindowInsets.CONSUMED
 			}

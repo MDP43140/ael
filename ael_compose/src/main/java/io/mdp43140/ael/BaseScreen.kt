@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,8 +46,9 @@ fun BaseScreen(
 	val scrollVState = rememberScrollState()
 	Column(
 		modifier = Modifier
-			.padding(horizontal = 12.dp,vertical = 0.dp)
 			.fillMaxSize()
+			.safeDrawingPadding()
+			.padding(horizontal = 12.dp,vertical = 0.dp)
 	){
 		Text(
 			color = colorScheme.onBackground,
